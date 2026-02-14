@@ -1,53 +1,102 @@
-// Smooth scroll for internal links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({
-        behavior: 'smooth'
+document.addEventListener("DOMContentLoaded", function () {
+
+  // ===============================
+  // Smooth Scroll for Internal Links
+  // ===============================
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+
+      if (targetId.length > 1) {
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    });
+  });
+
+
+  // ===============================
+  // Highlight Active Navigation Link
+  // ===============================
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    const linkPage = link.getAttribute("href");
+
+    if (linkPage === currentPage) {
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  });
+
+
+  // ===============================
+  // Contact Form Validation
+  // ===============================
+  const form = document.getElementById("contactForm");
+
+  if (form) {
+
+    const successMessage = document.createElement("p");
+    successMessage.style.color = "green";
+    successMessage.style.marginTop = "10px";
+    successMessage.style.display = "none";
+    successMessage.textContent = "Thank you! Your message has been sent successfully.";
+    form.appendChild(successMessage);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name");
+      const email = document.getElementById("email");
+      const message = document.getElementById("message");
+
+      let isValid = true;
+
+      [name, email, message].forEach(field => {
+        field.style.border = "1px solid #ccc";
       });
-    }
-  });
-});
 
-// Highlight active navigation link
-const currentPage = window.location.pathname.split("/").pop();
+      if (!name.value.trim()) {
+        name.style.border = "1px solid red";
+        isValid = false;
+      }
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  if (link.getAttribute("href") === currentPage) {
-    link.classList.add("active");
+      if (!email.value.trim() || !validateEmail(email.value)) {
+        email.style.border = "1px solid red";
+        isValid = false;
+      }
+
+      if (!message.value.trim()) {
+        message.style.border = "1px solid red";
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      successMessage.style.display = "block";
+      form.reset();
+
+      setTimeout(() => {
+        successMessage.style.display = "none";
+      }, 5000);
+    });
   }
+
 });
 
-// Contact Form Validation
-const form = document.querySelector("form");
 
-if (form) {
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const name = document.getElementById("name");
-    const email = document.getElementById("email");
-    const message = document.getElementById("message");
-
-    if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
-      alert("Please fill in all fields.");
-      return;
-    }
-
-    if (!validateEmail(email.value)) {
-      alert("Please enter a valid email address.");
-      return;
-    }
-
-    alert("Thank you! Your message has been sent successfully.");
-    form.reset();
-  });
-}
-
-// Email validation function
+// ===============================
+// Email Validation Function
+// ===============================
 function validateEmail(email) {
   const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return re.test(email);
+  return re.test(email.toLowerCase());
 }

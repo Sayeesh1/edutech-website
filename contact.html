@@ -25,17 +25,57 @@
     <p>We’d love to hear from you.</p>
 </section>
 
-<section class="contact">
-    <form>
-        <input type="text" id="name" placeholder="Your Name" required>
-        <input type="email" id="email" placeholder="Your Email" required>
-        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
-        <button type="submit" class="btn">Send Message</button>
-    </form>
+<section class="contact-container">
+
+    <!-- Contact Form -->
+    <div class="contact-form">
+        <h2>Send Us a Message</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+        <h2>Our Contact Information</h2>
+        <p><strong>Address:</strong> 123 Learning Street, Education City, 560001</p>
+        <p><strong>Phone:</strong> +1 234 567 890</p>
+        <p><strong>Email:</strong> support@edutech.com</p>
+        <p><strong>Working Hours:</strong> Monday - Friday (9:00 AM - 6:00 PM)</p>
+    </div>
+
 </section>
 
-<footer>
-    <p>© 2026 Edutech. All Rights Reserved.</p>
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-about">
+            <h3>Edutech</h3>
+            <p>Empowering learners with quality online education and professional courses.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Info</h3>
+            <p>Email: support@edutech.com</p>
+            <p>Phone: +1 234 567 890</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Edutech. All Rights Reserved.</p>
+    </div>
 </footer>
 
 <script src="script.js"></script>
